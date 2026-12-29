@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cobscope — XY Phosphor Oscilloscope &amp; Modular Synth in COBOL</title>
+<meta name="description" content="A stereo oscilloscope synthesizer written in COBOL (compiled to JS at 48 kHz) driving a WebGL phosphor CRT (compiled to GLSL).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2064%2064%27%3E%3Crect%20width=%2764%27%20height=%2764%27%20rx=%2710%27%20fill=%27%230b0d10%27/%3E%3Cg%3E%3Cpolyline%20points="8,32%2018,32%2024,14%2034,50%2042,26%2048,32%2056,32"%20fill="none"%20stroke="%2334d399"%20stroke-width="5"%20stroke-linecap="round"%20stroke-linejoin="round"/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="studio.css">
+<style>
+  :root { --accent: #34d399; --accent-soft: rgba(52, 211, 153, 0.16); --on-accent: #04130d; }
+</style>
+</head>
+<body>
+<div class="studio">
+  <header class="topbar">
+    <a class="brand" href="./"><strong>cobscope</strong><span>XY phosphor oscilloscope &amp; synth in COBOL</span></a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/cobolverse/cobgl">cobgl</a>
+      <a href="https://cobolverse.github.io/">cobolverse</a>
+    </nav>
+  </header>
+
+  <main class="workbench">
+    <section class="stage-col">
+      <div class="canvas-wrap">
+        <canvas id="screen" role="img" aria-label="XY vector oscilloscope displaying stereo COBOL synthesis"></canvas>
+        <div class="hud">
+          <span class="pill">PATCH <b id="patch-name">3D CUBE</b></span>
+          <span class="pill">AUDIO <b id="audio-lbl">MUTED</b></span>
+          <span class="pill">48 kHz JS + GLSL ES 3.00</span>
+        </div>
+      </div>
+      <div class="controls-bar">
+        <button class="btn go" id="audio-btn" type="button">Sound on</button>
+        <div class="group">
+          <button class="btn" data-patch="2" aria-pressed="true" type="button">3D Cube</button>
+          <button class="btn" data-patch="1" aria-pressed="false" type="button">Lissajous</button>
+          <button class="btn" data-patch="3" aria-pressed="false" type="button">FM Chime</button>
+          <button class="btn" data-patch="4" aria-pressed="false" type="button">Spiral</button>
+        </div>
+        <div class="group">
+          <span class="label">Mode</span>
+          <button class="btn" data-mode="0" aria-pressed="true" type="button">XY</button>
+          <button class="btn" data-mode="1" aria-pressed="false" type="button">Time</button>
+        </div>
+        <div class="spacer group">
+          <button class="btn" data-phos="1" aria-pressed="true" type="button">P31</button>
+          <button class="btn" data-phos="2" aria-pressed="false" type="button">Amber</button>
+          <button class="btn" data-phos="3" aria-pressed="false" type="button">Cyan</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="desk-col">
+      <div class="desk-tabs">
+        <button class="tab" data-file="SYNTH.cob" aria-pressed="true" type="button">SYNTH.cob</button>
+        <button class="tab" data-file="SCOPE-V.cob" aria-pressed="false" type="button">SCOPE-V.cob</button>
+        <button class="tab" data-file="CRT.cob" aria-pressed="false" type="button">CRT.cob</button>
+        <div class="right">
+          <button class="btn ghost" id="show-out" aria-pressed="false" type="button">Compiled</button>
+        </div>
+      </div>
+      <div class="dials" id="dials" hidden></div>
+      <div class="code-area">
+        <div id="editor"></div>
+        <pre class="generated" id="out" hidden></pre>
+      </div>
+      <div class="status" id="status" role="status">Loading oscilloscope programs…</div>
+    </aside>
+  </main>
+</div>
+
+<section class="notes" id="how">
+  <div>
+    <h2>Stereo audio as geometry</h2>
+    <p><code>SYNTH.cob</code> compiles with <code>target: 'js'</code> and outputs <code>OUT-L</code> and <code>OUT-R</code>. Turn sound on to hear the exact waveform drawing the beam — in <b>3D Cube</b> mode, left and right audio channels literally trace the 12 edges of a spinning cube in stereo.</p>
+  </div>
+  <div>
+    <h2>Beam speed brightness</h2>
+    <p><code>SCOPE-V.cob</code> computes the velocity between adjacent stereo samples in the <code>WAVE-XY</code> texture: where the electron beam slows at corners, the phosphor burns brighter.</p>
+  </div>
+  <div>
+    <h2>Zero dependencies</h2>
+    <pre>npx github:cobolverse/cobgl -t js cob/SYNTH.cob &gt; synth.js</pre>
+    <p>Part of <a href="https://cobolverse.github.io/">cobolverse</a>.</p>
+  </div>
+</section>
+<footer class="end">cobscope · Hear the COBOL, watch the phosphor burn</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
+
